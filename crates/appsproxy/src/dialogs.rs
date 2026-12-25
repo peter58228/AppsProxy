@@ -489,14 +489,6 @@ impl App {
                         }
                         return Outcome::Keep;
                     }
-                    ui.label(
-                        egui::RichText::new("ⓘ  规则按列表从上到下匹配，首个匹配项生效。留空的条件表示不限制。")
-                            .font(small())
-                            .color(TEXT_MUTED),
-                    )
-                    .on_hover_text(
-                        "程序支持文件名、通配符或完整路径；目标支持域名通配符、IP、CIDR 和 IP 范围；端口支持单个端口或范围。",
-                    );
                     widgets::form_row(ui, "Name", |ui| {
                         widgets::field(ui, &mut draft.name, 300.0);
                         widgets::square_check(ui, &mut draft.enabled, "Enable");
@@ -528,9 +520,13 @@ impl App {
                                 &mut draft.resolve_remotely,
                                 "Resolve host names through the proxy (needs DNS mode Fake IP)",
                             );
+                            widgets::help_bubble(
+                                ui,
+                                "When enabled, domain names are resolved by the proxy instead of your local DNS. Fake IP DNS mode must be enabled. Add names that must use local DNS under Local resolution exceptions.",
+                            );
                         });
                         if draft.resolve_remotely {
-                            widgets::form_row(ui, "Resolve locally", |ui| {
+                            widgets::form_row_help(ui, "Resolve locally", "Enter domain names that should use local DNS instead of proxy resolution, one per line. Wildcards are supported, for example *.corp.example, .lan, or printer. The resolved IP is still reached through the proxy.", |ui| {
                                 ui.add(
                                     egui::TextEdit::multiline(local_names)
                                         .desired_width(400.0)
@@ -540,7 +536,7 @@ impl App {
                             });
                         }
                     }
-                    widgets::form_row(ui, "Programs", |ui| {
+                    widgets::form_row_help(ui, "Programs", "Choose which programs this rule applies to, one per line. Enter an executable name, full path, or wildcard. Leave empty to match every program. You can also choose from Running programs.", |ui| {
                         ui.vertical(|ui| {
                             ui.add(
                                 egui::TextEdit::multiline(programs)
@@ -553,7 +549,7 @@ impl App {
                             }
                         });
                     });
-                    widgets::form_row(ui, "Destinations", |ui| {
+                    widgets::form_row_help(ui, "Destinations", "Choose which destinations this rule applies to, one per line. Domain wildcards, domain suffixes, IP addresses, CIDR networks, and IP ranges are supported. Leave empty to match every destination.", |ui| {
                         ui.add(
                             egui::TextEdit::multiline(destinations)
                                 .desired_width(400.0)

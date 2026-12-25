@@ -71,7 +71,7 @@ pub fn tr(text: &str) -> &str {
         "Route" => "路由",
         "Action" => "动作",
         "Through" => "通过",
-        "Destinations" => "目标",
+        "Destinations" => "目标地址",
         "Ports" => "端口",
         "Transport" => "传输协议",
         "Username" => "用户名",
@@ -132,7 +132,20 @@ pub fn tr(text: &str) -> &str {
         "No proxy matches the search." => "没有符合搜索条件的代理。",
         "Drag the handle to reorder rules. Rule matching follows this order." => "拖动手柄可调整规则顺序；规则匹配将遵循此顺序。",
         "Drag sorting is available only in match order with no search filter." => "只有在匹配顺序且未搜索时才能拖拽排序。",
-        "Resolve locally" => "本地解析",
+        "Resolve locally" => "本地解析例外",
+        "Resolve host names through the proxy (needs DNS mode Fake IP)" => "通过代理解析域名",
+        "When enabled, domain names are resolved by the proxy instead of your local DNS. Fake IP DNS mode must be enabled. Add names that must use local DNS under Local resolution exceptions." => {
+            "启用后，域名将交给代理服务器解析，避免通过本机 DNS 查询。此功能需要在设置中启用 Fake IP DNS 模式。需要本机解析的域名可填写在下方“本地解析例外”中。"
+        }
+        "Enter domain names that should use local DNS instead of proxy resolution, one per line. Wildcards are supported, for example *.corp.example, .lan, or printer. The resolved IP is still reached through the proxy." => {
+            "填写不通过代理解析的域名，每行一个。支持通配符，例如 *.corp.example、.lan、printer。这些域名会由本机 DNS 解析，再通过代理连接。"
+        }
+        "Choose which programs this rule applies to, one per line. Enter an executable name, full path, or wildcard. Leave empty to match every program. You can also choose from Running programs." => {
+            "指定此规则适用的程序，每行一个。可以填写可执行文件名、完整路径或通配符；留空表示所有程序。也可以点击“正在运行的程序”进行选择。"
+        }
+        "Choose which destinations this rule applies to, one per line. Domain wildcards, domain suffixes, IP addresses, CIDR networks, and IP ranges are supported. Leave empty to match every destination." => {
+            "指定此规则适用的目标地址，每行一个。支持域名通配符、域名后缀、IP、CIDR 和 IP 范围；留空表示所有目标。例如 *.youtube.com、.example.com、10.0.0.0/8。"
+        }
         "DNS mode" => "DNS 模式",
         "Fake IP range" => "Fake IP 范围",
         "Fake IP for" => "使用 Fake IP",

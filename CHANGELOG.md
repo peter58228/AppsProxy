@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.1 — 2026-12-25
+
+- Replaced the unsupported information glyph with clear `?` help buttons.
+- Added Chinese help bubbles for proxy DNS resolution, local DNS exceptions, programs, and destination matching.
+- Clarified the Chinese labels for local resolution exceptions and destination addresses.
+
 ## 0.5.0 — 2026-11-30
 
 - **Sortable lists:** click a column title on Overview, Rules, Proxies, Chains, Connections or Log to sort by it;

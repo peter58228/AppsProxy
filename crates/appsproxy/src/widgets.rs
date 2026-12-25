@@ -352,6 +352,36 @@ pub fn form_row<R>(ui: &mut Ui, label: &str, add: impl FnOnce(&mut Ui) -> R) -> 
     .inner
 }
 
+pub fn help_bubble(ui: &mut Ui, help: &str) -> Response {
+    let (rect, response) = ui.allocate_exact_size(Vec2::splat(18.0), Sense::hover());
+    let stroke = Stroke::new(1.0, if response.hovered() { TEXT_SECONDARY } else { HAIRLINE_STRONG });
+    ui.painter().circle(rect.center(), 7.0, Color32::TRANSPARENT, stroke);
+    ui.painter().text(rect.center(), Align2::CENTER_CENTER, "?", small(), TEXT_SECONDARY);
+    response.on_hover_cursor(egui::CursorIcon::Help).on_hover_ui(|ui| {
+        ui.set_max_width(380.0);
+        ui.label(egui::RichText::new(tr(help)).font(body()).color(TEXT));
+    })
+}
+
+pub fn form_row_help<R>(ui: &mut Ui, label: &str, help: &str, add: impl FnOnce(&mut Ui) -> R) -> R {
+    ui.horizontal(|ui| {
+        let (rect, _) = ui.allocate_exact_size(Vec2::new(150.0, 28.0), Sense::hover());
+        let label_rect = rect.with_max_x(rect.right() - 24.0);
+        theme::text(ui.painter(), label_rect, tr(label), body(), TEXT_SECONDARY, Align2::LEFT_CENTER);
+        let help_rect = Rect::from_center_size(Pos2::new(rect.right() - 10.0, rect.center().y), Vec2::splat(18.0));
+        let response = ui.interact(help_rect, ui.scope_id().with(("form-help", label)), Sense::hover());
+        let stroke = Stroke::new(1.0, if response.hovered() { TEXT_SECONDARY } else { HAIRLINE_STRONG });
+        ui.painter().circle(help_rect.center(), 7.0, Color32::TRANSPARENT, stroke);
+        ui.painter().text(help_rect.center(), Align2::CENTER_CENTER, "?", small(), TEXT_SECONDARY);
+        response.on_hover_cursor(egui::CursorIcon::Help).on_hover_ui(|ui| {
+            ui.set_max_width(380.0);
+            ui.label(egui::RichText::new(tr(help)).font(body()).color(TEXT));
+        });
+        add(ui)
+    })
+    .inner
+}
+
 pub fn hint(ui: &mut Ui, text: &str) {
     ui.label(egui::RichText::new(tr(text)).font(small()).color(TEXT_MUTED));
 }
