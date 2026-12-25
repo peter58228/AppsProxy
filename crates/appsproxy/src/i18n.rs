@@ -33,6 +33,17 @@ pub fn tr(text: &str) -> &str {
         "Add chain" => "添加链式代理",
         "Start" => "启动",
         "Stop" => "停止",
+        "Stopped" => "已停止",
+        "Redirecting" => "正在转发",
+        "Starting" => "正在启动",
+        "Stopping" => "正在停止",
+        "Open AppsProxy" => "打开 AppsProxy",
+        "Start redirecting" => "启动转发",
+        "Stop redirecting" => "停止转发",
+        "Exit" => "退出",
+        "Redirecting, a proxy needs attention" => "正在转发，有代理需要处理",
+        "Nothing is redirected" => "当前没有流量被转发",
+        "Preview: redirection needs Windows" => "预览模式：流量转发需要 Windows",
         "Check proxies" => "检查代理",
         "Later" => "稍后",
         "What's new" => "更新内容",
@@ -67,6 +78,7 @@ pub fn tr(text: &str) -> &str {
         "Location" => "位置",
         "Latency" => "延迟",
         "Programs" => "程序",
+        "Program" => "程序",
         "Matches" => "匹配条件",
         "Route" => "路由",
         "Action" => "动作",
@@ -88,18 +100,54 @@ pub fn tr(text: &str) -> &str {
         "Search chains" => "搜索链式代理",
         "Search connections" => "搜索连接",
         "Search log" => "搜索日志",
+        "Clear closed" => "清除已关闭连接",
+        "Copy destination" => "复制目标地址",
+        "Copy row" => "复制整行",
+        "Open log folder" => "打开日志目录",
+        "Search the log" => "搜索日志",
         "Direct" => "直连",
         "Block" => "阻止",
         "Blocked" => "已阻止",
         "Proxy" => "代理",
+        "Exit details" => "出口信息",
+        "Open" => "活动连接",
+        "Kill switch" => "断网保护",
+        "DNS lookups" => "DNS 查询",
+        "Your IP" => "本机出口 IP",
+        "Through the proxy" => "通过代理解析",
+        "Your own resolver" => "使用本机 DNS",
+        "Everything" => "所有目标",
+        "Any program" => "任意程序",
+        "TCP only" => "仅 TCP",
+        "UDP only" => "仅 UDP",
         "Not checked" => "未检查",
         "No answer" => "无响应",
         "Missing proxy" => "代理不存在",
+        "Edit the rule to pick one" => "请编辑规则并选择代理",
+        "Your own connection" => "使用本机网络连接",
+        "Nothing gets through" => "阻止所有匹配流量",
+        "Blocked: exit IP is your own" => "已阻止：代理出口 IP 与本机相同",
         "Proxy disabled" => "代理已禁用",
         "Disable" => "禁用",
         "Turn on" => "启用",
         "Turn off" => "禁用",
         "Show match order" => "显示匹配顺序",
+        "Hops, in order" => "代理节点顺序",
+        "Used by" => "引用规则",
+        "(missing proxy)" => "（代理不存在）",
+        "Started" => "开始时间",
+        "Destination" => "目标地址",
+        "Up" => "上传",
+        "Down" => "下载",
+        "State" => "状态",
+        "Established" => "已连接",
+        "Failed" => "失败",
+        "Connecting" => "连接中",
+        "Closed" => "已关闭",
+        "Time" => "时间",
+        "Message" => "消息",
+        "Warnings and errors" => "警告和错误",
+        "Errors only" => "仅错误",
         "Language" => "语言",
         "Simplified Chinese" => "简体中文",
         "English" => "English",
@@ -109,8 +157,18 @@ pub fn tr(text: &str) -> &str {
         "Logging" => "日志记录",
         "Updates" => "更新",
         "Maintenance" => "维护",
+        "About" => "关于",
         "Open data folder" => "打开数据目录",
         "Remove kill switch filters" => "移除断网保护筛选器",
+        "Visit GitHub" => "访问 GitHub",
+        "View license" => "查看许可证",
+        "A Windows per-app proxy routing tool maintained as an independent project." => {
+            "独立维护的 Windows 按程序代理工具。"
+        }
+        "AppsProxy is based on the open-source work of Petros Aposporis and the proxidize project. Thank you to the original author. AppsProxy is now developed and maintained independently." => {
+            "AppsProxy 源于 Petros Aposporis 创建的开源项目 proxidize。感谢原作者完成的基础工作；AppsProxy 目前作为独立项目继续开发和维护。"
+        }
+        "Released under the MIT License." => "基于 MIT 许可证发布。",
         "Show closed" => "显示已关闭连接",
         "Running programs" => "正在运行的程序",
         "Which program leaves through which proxy, and from which IP" => "查看每个程序通过哪个代理以及使用哪个出口 IP。",
@@ -127,9 +185,16 @@ pub fn tr(text: &str) -> &str {
         }
         "Changes apply when you press Apply; some restart redirection." => "按“应用”后保存更改；部分设置会重启流量转发。",
         "No rules yet. Add rule sends a program through a proxy." => "还没有规则。添加规则后可让指定程序通过代理。",
+        "No rules yet. Add one to send a program through a proxy." => "还没有规则。添加规则后可让指定程序通过代理。",
         "No rule matches the search." => "没有符合搜索条件的规则。",
         "No proxies yet. Add proxy, or import them from ProxyCap." => "还没有代理。请添加代理或从 ProxyCap 导入。",
         "No proxy matches the search." => "没有符合搜索条件的代理。",
+        "No chains. A chain sends traffic through several proxies, one after another." => {
+            "还没有链式代理。链式代理会让流量依次经过多个代理节点。"
+        }
+        "No chain matches the search." => "没有符合搜索条件的链式代理。",
+        "No connections yet." => "当前还没有连接。",
+        "Start redirecting to see connections here." => "启动转发后，可在这里查看连接。",
         "Drag the handle to reorder rules. Rule matching follows this order." => "拖动手柄可调整规则顺序；规则匹配将遵循此顺序。",
         "Drag sorting is available only in match order with no search filter." => "只有在匹配顺序且未搜索时才能拖拽排序。",
         "Resolve locally" => "本地解析例外",
@@ -147,6 +212,8 @@ pub fn tr(text: &str) -> &str {
             "指定此规则适用的目标地址，每行一个。支持域名通配符、域名后缀、IP、CIDR 和 IP 范围；留空表示所有目标。例如 *.youtube.com、.example.com、10.0.0.0/8。"
         }
         "DNS mode" => "DNS 模式",
+        "Fake IP: names resolved by the proxy" => "Fake IP：由代理解析域名",
+        "Local: your own DNS server" => "本地：使用本机 DNS 服务器",
         "Fake IP range" => "Fake IP 范围",
         "Fake IP for" => "使用 Fake IP",
         "Never fake" => "不使用 Fake IP",
@@ -171,6 +238,24 @@ pub fn tr(text: &str) -> &str {
         "Add a Windows Firewall rule for the relay" => "为中继添加 Windows 防火墙规则",
         "List direct connections under Connections" => "在连接页面显示直连连接",
         "Verbose log (every connection)" => "详细日志（记录每个连接）",
+        "Connections from unidentified programs wait, flows opened before redirection are reset, internal errors drop packets." => {
+            "无法识别程序的连接会等待处理；转发启动前已建立的连接将被重置；内部错误会丢弃数据包。"
+        }
+        "Covers whole-program Proxy and Block rules. Uses Windows Filtering Platform filters that survive restarts." => {
+            "适用于按整个程序匹配的代理和阻止规则，并使用重启后仍然有效的 Windows 筛选平台规则。"
+        }
+        "Upstream DNS empty: the network adapters' servers. Separate entries with ;" => {
+            "上游 DNS 留空时使用网络适配器配置的服务器；多个地址请用分号分隔。"
+        }
+        "Check GitHub for new versions (on start, then every 12 hours)" => {
+            "检查 GitHub 新版本（启动时检查，之后每 12 小时检查一次）"
+        }
+        "Updates are checked against the release's SHA-256 before they're installed." => {
+            "安装更新前会使用发布文件中的 SHA-256 校验完整性。"
+        }
+        "Remove kill switch filters unblocks every protected program, also while AppsProxy isn't running." => {
+            "移除断网保护筛选器后，所有受保护程序都会解除限制，包括 AppsProxy 未运行时。"
+        }
         _ => text,
     }
 }

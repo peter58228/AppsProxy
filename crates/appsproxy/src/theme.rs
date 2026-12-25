@@ -276,6 +276,18 @@ pub fn light(p: &egui::Painter, x: f32, y: f32, color: Color32, hollow: bool) {
     }
 }
 
+/// Main application state indicator. A circle keeps it visually distinct from missing-font squares.
+pub fn engine_indicator(p: &egui::Painter, x: f32, y: f32, color: Color32, hollow: bool) {
+    let center = Pos2::new(x + 5.0, y);
+    if hollow {
+        p.circle(center, 5.0, Color32::TRANSPARENT, Stroke::new(1.5, LIGHT_OFF));
+        p.circle_filled(center, 1.5, LIGHT_OFF);
+    } else {
+        p.circle_filled(center, 5.0, color);
+        p.circle_stroke(center, 5.0, Stroke::new(1.0, color.gamma_multiply(0.7)));
+    }
+}
+
 /// A length of patch cable ending in its plug.
 pub fn cable(p: &egui::Painter, from: Pos2, to: Pos2, color: Color32, dashed: bool) {
     let stroke = Stroke::new(3.0, color);

@@ -629,7 +629,7 @@ impl App {
         p.rect_filled(rect, 0, RACK);
         let x = rect.left() + S4 + 4.0;
         let (light, hollow) = self.engine_light();
-        theme::light(&p, x, rect.top() + 46.0, light, hollow);
+        theme::engine_indicator(&p, x, rect.top() + 46.0, light, hollow);
         p.text(Pos2::new(x + 20.0, rect.top() + 46.0), Align2::LEFT_CENTER, "AppsProxy", wordmark(), TEXT);
 
         let mut y = rect.top() + 88.0;
@@ -670,7 +670,7 @@ impl App {
         let value = me
             .map(|h| format!("{}  {}", h.exit_ip.as_deref().unwrap_or_default(), h.country_code.as_deref().unwrap_or_default()))
             .unwrap_or_else(|| "Not checked".into());
-        p.text(Pos2::new(x, rect.bottom() - 56.0), Align2::LEFT_CENTER, "Your IP", small(), TEXT_MUTED);
+        p.text(Pos2::new(x, rect.bottom() - 56.0), Align2::LEFT_CENTER, tr("Your IP"), small(), TEXT_MUTED);
         p.text(Pos2::new(x, rect.bottom() - 34.0), Align2::LEFT_CENTER, value.trim_end(), data(), TEXT_SECONDARY);
     }
 
@@ -712,12 +712,12 @@ impl App {
         p.hline(rect.x_range(), rect.bottom() - 0.5, Stroke::new(1.0, HAIRLINE));
         let (light, hollow) = self.engine_light();
         let x = rect.left() + 32.0;
-        theme::light(&p, x, rect.center().y, light, hollow);
+        theme::engine_indicator(&p, x, rect.center().y, light, hollow);
         let (headline, detail) = self.status();
-        let r = p.text(Pos2::new(x + 22.0, rect.center().y), Align2::LEFT_CENTER, &headline, body_strong(), TEXT);
+        let r = p.text(Pos2::new(x + 22.0, rect.center().y), Align2::LEFT_CENTER, tr(&headline), body_strong(), TEXT);
         let detail_rect =
             Rect::from_min_max(Pos2::new(r.right() + S3, rect.top()), Pos2::new(rect.right() - 260.0, rect.bottom()));
-        theme::text(&p, detail_rect, &detail, body(), TEXT_SECONDARY, Align2::LEFT_CENTER);
+        theme::text(&p, detail_rect, tr(&detail), body(), TEXT_SECONDARY, Align2::LEFT_CENTER);
 
         let buttons =
             Rect::from_min_max(Pos2::new(rect.right() - 260.0, rect.top()), Pos2::new(rect.right() - 24.0, rect.bottom()));

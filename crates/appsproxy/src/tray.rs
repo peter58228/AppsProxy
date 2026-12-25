@@ -8,6 +8,8 @@ use eframe::egui;
 use tray_icon::menu::{Menu, MenuEvent, MenuItem, PredefinedMenuItem};
 use tray_icon::{MouseButton, MouseButtonState, TrayIcon, TrayIconBuilder, TrayIconEvent};
 
+use crate::i18n::{self, tr};
+
 pub enum Action {
     Open,
     Toggle,
@@ -19,11 +21,14 @@ pub struct Tray {
     icon: TrayIcon,
     status: MenuItem,
     toggle: MenuItem,
+    open: MenuItem,
+    check: MenuItem,
+    exit: MenuItem,
     open_id: tray_icon::menu::MenuId,
     check_id: tray_icon::menu::MenuId,
     exit_id: tray_icon::menu::MenuId,
     events: Receiver<Action>,
-    last: Mutex<(u8, String)>,
+    last: Mutex<(u8, String, appsproxy_core::config::Language)>,
 }
 
 /// A 32x32 link light: filled square, or a hollow one when stopped.
@@ -50,11 +55,11 @@ const OFF: [u8; 3] = [0x9A, 0x9A, 0xA0];
 
 impl Tray {
     pub fn new(ctx: &egui::Context) -> Option<Tray> {
-        let status = MenuItem::new("Stopped", false, None);
-        let open = MenuItem::new("Open AppsProxy", true, None);
-        let toggle = MenuItem::new("Start redirecting", true, None);
-        let check = MenuItem::new("Check proxies", true, None);
-        let exit = MenuItem::new("Exit", true, None);
+        let status = MenuItem::new(tr("Stopped"), false, None);
+        let open = MenuItem::new(tr("Open AppsProxy"), true, None);
+        let toggle = MenuItem::new(tr("Start redirecting"), true, None);
+        let check = MenuItem::new(tr("Check proxies"), true, None);
+        let exit = MenuItem::new(tr("Exit"), true, None);
         let menu = Menu::new();
         menu.append_items(&[
             &status,
@@ -105,7 +110,19 @@ impl Tray {
                 }
             }));
         }
-        Some(Tray { icon, status, toggle, open_id, check_id, exit_id, events, last: Mutex::new((255, String::new())) })
+        Some(Tray {
+            icon,
+            status,
+            toggle,
+            open,
+            check,
+            exit,
+            open_id,
+            check_id,
+            exit_id,
+            events,
+            last: Mutex::new((255, String::new(), i18n::language())),
+        })
     }
 
     pub fn actions(&self) -> Vec<Action> {
@@ -120,9 +137,17 @@ impl Tray {
             (false, true, false) => 3,
             _ => 0,
         };
-        let tip = if running { format!("AppsProxy: redirecting, {open} open") } else { "AppsProxy: stopped".to_string() };
+        let language = i18n::language();
+        let tip = match (language, running) {
+            (appsproxy_core::config::Language::SimplifiedChinese, true) => {
+                format!("AppsProxy：正在转发，{open} 个活动连接")
+            }
+            (appsproxy_core::config::Language::SimplifiedChinese, false) => "AppsProxy：已停止".to_string(),
+            (_, true) => format!("AppsProxy: redirecting, {open} open"),
+            (_, false) => "AppsProxy: stopped".to_string(),
+        };
         let mut last = self.last.lock().unwrap();
-        if last.0 != state {
+        if last.0 != state || last.2 != language {
             let icon = match state {
                 1 => light_icon(CAUTION, false),
                 2 => light_icon(FAULT, false),
@@ -130,14 +155,17 @@ impl Tray {
                 _ => light_icon(OFF, true),
             };
             let _ = self.icon.set_icon(Some(icon));
-            self.toggle.set_text(if running { "Stop redirecting" } else { "Start redirecting" });
+            self.toggle.set_text(tr(if running { "Stop redirecting" } else { "Start redirecting" }));
             self.toggle.set_enabled(!busy);
+            self.open.set_text(tr("Open AppsProxy"));
+            self.check.set_text(tr("Check proxies"));
+            self.exit.set_text(tr("Exit"));
         }
-        if last.0 != state || last.1 != tip {
+        if last.0 != state || last.1 != tip || last.2 != language {
             let _ = self.icon.set_tooltip(Some(&tip));
-            self.status.set_text(if fault && running { "Redirecting, a proxy needs attention" } else { status });
+            self.status.set_text(tr(if fault && running { "Redirecting, a proxy needs attention" } else { status }));
         }
-        *last = (state, tip);
+        *last = (state, tip, language);
     }
 
     /// A balloon from the tray icon (a toast on Windows 10/11).

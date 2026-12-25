@@ -44,15 +44,19 @@ pub fn describe_match(rule: &Rule) -> String {
         parts.push(rule.destinations.join(", "));
     }
     if !rule.ports.is_empty() {
-        parts.push(format!("port {}", rule.ports.join(", ")));
+        parts.push(if crate::i18n::language() == Language::SimplifiedChinese {
+            format!("端口 {}", rule.ports.join(", "))
+        } else {
+            format!("port {}", rule.ports.join(", "))
+        });
     }
     match rule.transport {
-        TransportFilter::Tcp => parts.push("TCP only".into()),
-        TransportFilter::Udp => parts.push("UDP only".into()),
+        TransportFilter::Tcp => parts.push(crate::i18n::tr("TCP only").into()),
+        TransportFilter::Udp => parts.push(crate::i18n::tr("UDP only").into()),
         TransportFilter::Both => {}
     }
     if parts.is_empty() {
-        "Everything".into()
+        crate::i18n::tr("Everything").into()
     } else {
         parts.join(", ")
     }
@@ -60,7 +64,7 @@ pub fn describe_match(rule: &Rule) -> String {
 
 fn programs_text(rule: &Rule) -> String {
     match rule.programs.len() {
-        0 => "Any program".into(),
+        0 => crate::i18n::tr("Any program").into(),
         _ => rule.programs.iter().map(|p| file_name(p).to_string()).collect::<Vec<_>>().join(", "),
     }
 }
@@ -94,7 +98,12 @@ impl App {
             .and_then(|id| self.config.find_proxy(Some(id)))
             .map(|p| theme::cable_of(p, &self.config))
             .unwrap_or(LIGHT_OFF);
-        Some((chain.name.clone(), color, format!("Chain of {}", chain.proxy_ids.len())))
+        let detail = if crate::i18n::language() == Language::SimplifiedChinese {
+            format!("包含 {} 个代理节点", chain.proxy_ids.len())
+        } else {
+            format!("Chain of {}", chain.proxy_ids.len())
+        };
+        Some((chain.name.clone(), color, detail))
     }
 
     // ---------------------------------------------------------------------------------------------- Overview
@@ -108,8 +117,13 @@ impl App {
         self.facts(ui);
         ui.add_space(S4);
 
-        let cols =
-            [flex("Program", 1.0, 160.0), flex("", 0.9, 80.0), fixed("Proxy", 220.0), fixed("Exit", 250.0), right("Open", 60.0)];
+        let cols = [
+            flex("Program", 1.0, 160.0),
+            flex("", 0.9, 80.0),
+            fixed("Proxy", 220.0),
+            fixed("Exit details", 250.0),
+            right("Open", 60.0),
+        ];
         widgets::sortable_header(ui, &cols, &mut self.views.overview_sort, "overview");
         let open_by_rule = {
             let mut m: std::collections::HashMap<String, usize> = Default::default();
@@ -153,6 +167,9 @@ impl App {
                     let detail = match rule.programs.len() {
                         0 => describe_match(rule),
                         1 => rule.programs[0].clone(),
+                        n if crate::i18n::language() == Language::SimplifiedChinese => {
+                            format!("{}，另有 {} 个程序", file_name(&rule.programs[0]), n - 1)
+                        }
                         n => format!("{} and {} more", file_name(&rule.programs[0]), n - 1),
                     };
                     widgets::two_lines(p, r[0], &rule.name, data(), fg(TEXT), &detail, fg(TEXT_MUTED));
@@ -186,10 +203,10 @@ impl App {
                                 widgets::two_lines(
                                     p,
                                     r[2],
-                                    "Missing proxy",
+                                    crate::i18n::tr("Missing proxy"),
                                     data_strong(),
                                     LIGHT_FAULT,
-                                    "Edit the rule to pick one",
+                                    crate::i18n::tr("Edit the rule to pick one"),
                                     TEXT_MUTED,
                                 );
                             }
@@ -203,10 +220,10 @@ impl App {
                             widgets::two_lines(
                                 p,
                                 r[2],
-                                "Direct",
+                                crate::i18n::tr("Direct"),
                                 data_strong(),
                                 fg(TEXT_SECONDARY),
-                                "Your own connection",
+                                crate::i18n::tr("Your own connection"),
                                 fg(TEXT_MUTED),
                             );
                         }
@@ -214,10 +231,10 @@ impl App {
                             widgets::two_lines(
                                 p,
                                 r[2],
-                                "Blocked",
+                                crate::i18n::tr("Blocked"),
                                 data_strong(),
                                 fg(LIGHT_FAULT),
-                                "Nothing gets through",
+                                crate::i18n::tr("Nothing gets through"),
                                 fg(TEXT_MUTED),
                             );
                         }
@@ -231,7 +248,7 @@ impl App {
                         let line1 = Rect::from_min_max(Pos2::new(r[3].left() + 18.0, mid - 18.0), Pos2::new(r[3].right(), mid));
                         theme::text(p, line1, &ip, data_strong(), fg(TEXT), Align2::LEFT_BOTTOM);
                         let second = if blocked {
-                            "Blocked: exit IP is your own".to_string()
+                            crate::i18n::tr("Blocked: exit IP is your own").to_string()
                         } else if !h.ok {
                             h.error.clone().unwrap_or_default()
                         } else {
@@ -256,14 +273,14 @@ impl App {
                         theme::text(
                             p,
                             r[3].translate(Vec2::new(18.0, 0.0)),
-                            "Not checked",
+                            crate::i18n::tr("Not checked"),
                             data_small(),
                             TEXT_MUTED,
                             Align2::LEFT_CENTER,
                         );
                     }
                     let open = open_by_rule.get(&rule.name).copied().unwrap_or(0);
-                    let open_text = if enabled { open.to_string() } else { "Off".into() };
+                    let open_text = if enabled { open.to_string() } else { crate::i18n::tr("Off").into() };
                     theme::text(
                         p,
                         r[4],
@@ -285,20 +302,26 @@ impl App {
             if s.kill_switch {
                 (
                     "Kill switch",
-                    if protected == 1 { "On, 1 program".into() } else { format!("On, {protected} programs") },
+                    if crate::i18n::language() == Language::SimplifiedChinese {
+                        format!("已启用，保护 {protected} 个程序")
+                    } else if protected == 1 {
+                        "On, 1 program".into()
+                    } else {
+                        format!("On, {protected} programs")
+                    },
                     Some(LIGHT_OK),
                 )
             } else {
-                ("Kill switch", "Off".into(), Some(LIGHT_CAUTION))
+                ("Kill switch", crate::i18n::tr("Off").into(), Some(LIGHT_CAUTION))
             },
             if s.dns_mode == DnsMode::FakeIp {
-                ("DNS lookups", "Through the proxy".into(), Some(LIGHT_OK))
+                ("DNS lookups", crate::i18n::tr("Through the proxy").into(), Some(LIGHT_OK))
             } else {
-                ("DNS lookups", "Your own resolver".into(), Some(LIGHT_CAUTION))
+                ("DNS lookups", crate::i18n::tr("Your own resolver").into(), Some(LIGHT_CAUTION))
             },
         ];
         facts.push(if health.is_empty() {
-            ("Proxies", "Not checked".into(), None)
+            ("Proxies", crate::i18n::tr("Not checked").into(), None)
         } else {
             let ok = health.iter().filter(|h| h.state == HealthState::Ok).count();
             let light = if self.fault() {
@@ -308,7 +331,12 @@ impl App {
             } else {
                 LIGHT_OK
             };
-            ("Proxies", format!("{ok} of {} working", health.len()), Some(light))
+            let value = if crate::i18n::language() == Language::SimplifiedChinese {
+                format!("{} 个中有 {ok} 个可用", health.len())
+            } else {
+                format!("{ok} of {} working", health.len())
+            };
+            ("Proxies", value, Some(light))
         });
         facts.push(match self.health.get(DIRECT_ID).filter(|h| h.ok) {
             Some(me) => (
@@ -318,7 +346,7 @@ impl App {
                     .to_string(),
                 None,
             ),
-            None => ("Your IP", "Not checked".into(), None),
+            None => ("Your IP", crate::i18n::tr("Not checked").into(), None),
         });
         let (rect, _) = ui.allocate_exact_size(Vec2::new(ui.available_width(), 62.0), Sense::hover());
         let p = ui.painter();
@@ -328,7 +356,7 @@ impl App {
             if i > 0 {
                 p.vline(x - S4, (rect.top() + 4.0)..=(rect.bottom() - 4.0), Stroke::new(1.0, HAIRLINE));
             }
-            p.text(Pos2::new(x, rect.top() + 14.0), Align2::LEFT_CENTER, *label, small(), TEXT_MUTED);
+            p.text(Pos2::new(x, rect.top() + 14.0), Align2::LEFT_CENTER, crate::i18n::tr(label), small(), TEXT_MUTED);
             let mut vx = x;
             if let Some(c) = light {
                 theme::light(p, x, rect.top() + 42.0, *c, false);
@@ -913,7 +941,7 @@ impl App {
                         theme::text(
                             p,
                             Rect::from_min_max(Pos2::new(x, r[1].top()), r[1].max),
-                            "(missing proxy)",
+                            crate::i18n::tr("(missing proxy)"),
                             data(),
                             LIGHT_FAULT,
                             Align2::LEFT_CENTER,
@@ -941,7 +969,13 @@ impl App {
                 theme::text(
                     p,
                     r[2],
-                    &if used == 1 { "1 rule".into() } else { format!("{used} rules") },
+                    &if crate::i18n::language() == Language::SimplifiedChinese {
+                        format!("{used} 条规则")
+                    } else if used == 1 {
+                        "1 rule".into()
+                    } else {
+                        format!("{used} rules")
+                    },
                     body(),
                     TEXT_SECONDARY,
                     Align2::LEFT_CENTER,
@@ -1018,10 +1052,10 @@ impl App {
                         self.views.selected_connection = Some(c.id);
                     }
                     response.context_menu(|ui| {
-                        if ui.button("Copy destination").clicked() {
+                        if ui.button(crate::i18n::tr("Copy destination")).clicked() {
                             ui.ctx().copy_text(c.destination.clone());
                         }
-                        if ui.button("Copy row").clicked() {
+                        if ui.button(crate::i18n::tr("Copy row")).clicked() {
                             ui.ctx().copy_text(format!(
                                 "{} {} {}({}) {} via {} [{}] up {} down {} {}",
                                 c.started.format("%H:%M:%S"),
@@ -1077,7 +1111,14 @@ impl App {
                         _ => (LIGHT_OFF, !open),
                     };
                     theme::light(p, r[7].left(), y, light, hollow);
-                    let shown = theme::text(p, r[7].with_min_x(r[7].left() + 16.0), &state, body(), fg, Align2::LEFT_CENTER);
+                    let shown = theme::text(
+                        p,
+                        r[7].with_min_x(r[7].left() + 16.0),
+                        crate::i18n::tr(&state),
+                        body(),
+                        fg,
+                        Align2::LEFT_CENTER,
+                    );
                     if let Some(error) = c.error() {
                         ui.interact(shown.union(r[7]), egui::Id::unique(("cerr", c.id)), Sense::hover()).on_hover_text(error);
                     }
@@ -1108,11 +1149,14 @@ impl App {
         ui.horizontal(|ui| {
             widgets::search(ui, &mut self.views.log_filter, "Search the log", 240.0);
             ui.add_space(S2);
-            egui::ComboBox::from_id_salt("level").width(190.0).selected_text(LEVELS[self.views.log_level]).show_ui(ui, |ui| {
-                for (i, l) in LEVELS.iter().enumerate() {
-                    ui.selectable_value(&mut self.views.log_level, i, *l);
-                }
-            });
+            egui::ComboBox::from_id_salt("level")
+                .width(190.0)
+                .selected_text(crate::i18n::tr(LEVELS[self.views.log_level]))
+                .show_ui(ui, |ui| {
+                    for (i, l) in LEVELS.iter().enumerate() {
+                        ui.selectable_value(&mut self.views.log_level, i, crate::i18n::tr(l));
+                    }
+                });
         });
         ui.add_space(S3);
         let min = match self.views.log_level {
@@ -1158,7 +1202,7 @@ impl App {
                         response.clone().on_hover_text(&e.message);
                     }
                     response.context_menu(|ui| {
-                        if ui.button("Copy").clicked() {
+                        if ui.button(crate::i18n::tr("Copy")).clicked() {
                             ui.ctx().copy_text(e.message.clone());
                         }
                     });
@@ -1221,6 +1265,30 @@ impl App {
                 }
             });
             widgets::hint(ui, "Remove kill switch filters unblocks every protected program, also while AppsProxy isn't running.");
+            widgets::section(ui, "About");
+            ui.label(
+                egui::RichText::new(format!("AppsProxy {}", env!("CARGO_PKG_VERSION")))
+                    .font(figure())
+                    .color(TEXT),
+            );
+            ui.label(
+                egui::RichText::new(crate::i18n::tr("A Windows per-app proxy routing tool maintained as an independent project."))
+                    .font(body())
+                    .color(TEXT_SECONDARY),
+            );
+            widgets::hint(
+                ui,
+                "AppsProxy is based on the open-source work of Petros Aposporis and the proxidize project. Thank you to the original author. AppsProxy is now developed and maintained independently.",
+            );
+            ui.horizontal(|ui| {
+                if widgets::button(ui, "Visit GitHub", Kind::Secondary).clicked() {
+                    ui.ctx().open_url(egui::OpenUrl::new_tab("https://github.com/peter58228/AppsProxy"));
+                }
+                if widgets::button(ui, "View license", Kind::Secondary).clicked() {
+                    ui.ctx().open_url(egui::OpenUrl::new_tab("https://github.com/peter58228/AppsProxy/blob/main/LICENSE"));
+                }
+            });
+            widgets::hint(ui, "Released under the MIT License.");
             ui.add_space(S8);
         });
         if revert {
@@ -1281,14 +1349,14 @@ fn settings_form(ui: &mut egui::Ui, s: &mut Settings) {
     widgets::form_row(ui, "DNS mode", |ui| {
         egui::ComboBox::from_id_salt("dns")
             .width(260.0)
-            .selected_text(if s.dns_mode == DnsMode::FakeIp {
+            .selected_text(crate::i18n::tr(if s.dns_mode == DnsMode::FakeIp {
                 "Fake IP: names resolved by the proxy"
             } else {
                 "Local: your own DNS server"
-            })
+            }))
             .show_ui(ui, |ui| {
-                ui.selectable_value(&mut s.dns_mode, DnsMode::FakeIp, "Fake IP: names resolved by the proxy");
-                ui.selectable_value(&mut s.dns_mode, DnsMode::Local, "Local: your own DNS server");
+                ui.selectable_value(&mut s.dns_mode, DnsMode::FakeIp, crate::i18n::tr("Fake IP: names resolved by the proxy"));
+                ui.selectable_value(&mut s.dns_mode, DnsMode::Local, crate::i18n::tr("Local: your own DNS server"));
             });
     });
     widgets::form_row(ui, "Fake IP range", |ui| widgets::field(ui, &mut s.fake_ip_range, 260.0));
