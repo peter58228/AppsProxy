@@ -3,12 +3,12 @@
 
 use std::sync::Arc;
 
+use appsproxy_core::config::{Config, ProxyServer};
+use appsproxy_core::health::{HealthState, ProxyHealth};
 use eframe::egui::{
     self, epaint::text::TextWrapping, text::LayoutJob, Align2, Color32, CornerRadius, FontData, FontDefinitions, FontFamily,
     FontId, Pos2, Rect, Stroke, StrokeKind, TextFormat, Vec2,
 };
-use appsproxy_core::config::{Config, ProxyServer};
-use appsproxy_core::health::{HealthState, ProxyHealth};
 
 const fn hex(rgb: u32) -> Color32 {
     Color32::from_rgb((rgb >> 16) as u8, (rgb >> 8) as u8, rgb as u8)

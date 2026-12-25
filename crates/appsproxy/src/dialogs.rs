@@ -3,10 +3,10 @@
 use std::sync::mpsc::{channel, Receiver};
 use std::time::Duration;
 
-use eframe::egui::{self, Align2, Color32, Pos2, Sense, Stroke, StrokeKind, Vec2};
 use appsproxy_core::config::{Config, ConfigStore, ProxyChain, ProxyServer, ProxyType, Rule, RuleAction, TransportFilter};
 use appsproxy_core::matching::split_list;
 use appsproxy_core::proxycap::{self, ImportResult};
+use eframe::egui::{self, Align2, Color32, Pos2, Sense, Stroke, StrokeKind, Vec2};
 
 use crate::app::App;
 use crate::i18n::tr;
@@ -494,7 +494,9 @@ impl App {
                             .font(small())
                             .color(TEXT_MUTED),
                     )
-                    .on_hover_text("程序支持文件名、通配符或完整路径；目标支持域名通配符、IP、CIDR 和 IP 范围；端口支持单个端口或范围。");
+                    .on_hover_text(
+                        "程序支持文件名、通配符或完整路径；目标支持域名通配符、IP、CIDR 和 IP 范围；端口支持单个端口或范围。",
+                    );
                     widgets::form_row(ui, "Name", |ui| {
                         widgets::field(ui, &mut draft.name, 300.0);
                         widgets::square_check(ui, &mut draft.enabled, "Enable");

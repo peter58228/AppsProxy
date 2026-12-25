@@ -1,9 +1,9 @@
 //! The pages: Overview (the switchboard), Rules, Proxies, Chains, Connections, Log and Settings.
 
-use eframe::egui::{self, Align2, Color32, Pos2, Rect, Sense, Stroke, Vec2};
 use appsproxy_core::config::{Config, DnsMode, Language, ProxyType, Rule, RuleAction, Settings, TransportFilter};
 use appsproxy_core::health::{HealthState, DIRECT_ID};
 use appsproxy_core::log::Level;
+use eframe::egui::{self, Align2, Color32, Pos2, Rect, Sense, Stroke, Vec2};
 
 use crate::app::App;
 use crate::dialogs::Dialog;
@@ -147,8 +147,8 @@ impl App {
                     }
                     let r = cells(rect, &cols);
                     let p = ui.painter();
-                    let enabled = rule.enabled
-                        && (rule.action != RuleAction::Proxy || self.config.route_enabled(rule.route_id.as_deref()));
+                    let enabled =
+                        rule.enabled && (rule.action != RuleAction::Proxy || self.config.route_enabled(rule.route_id.as_deref()));
                     let fg = |c: Color32| if enabled { c } else { theme::dim(c) };
                     let detail = match rule.programs.len() {
                         0 => describe_match(rule),
@@ -499,7 +499,14 @@ impl App {
                         self.views.selected_rule = Some(rule.id.clone());
                     }
                     if can_drag {
-                        theme::text(ui.painter(), r[0].with_max_x(r[0].left() + 18.0), "≡", body(), TEXT_MUTED, Align2::CENTER_CENTER);
+                        theme::text(
+                            ui.painter(),
+                            r[0].with_max_x(r[0].left() + 18.0),
+                            "≡",
+                            body(),
+                            TEXT_MUTED,
+                            Align2::CENTER_CENTER,
+                        );
                         if response.drag_started() {
                             self.views.dragging_rule = Some(rule.id.clone());
                             self.views.selected_rule = Some(rule.id.clone());
@@ -533,22 +540,15 @@ impl App {
                         }
                     });
                     let p = ui.painter();
-                    let effective = rule.enabled
-                        && (rule.action != RuleAction::Proxy || self.config.route_enabled(rule.route_id.as_deref()));
+                    let effective =
+                        rule.enabled && (rule.action != RuleAction::Proxy || self.config.route_enabled(rule.route_id.as_deref()));
                     let fg = |c: Color32| if effective { c } else { theme::dim(c) };
                     theme::text(p, r[1], &rule.name, data(), fg(TEXT), Align2::LEFT_CENTER);
                     theme::text(p, r[2], &programs_text(rule), body(), fg(TEXT_SECONDARY), Align2::LEFT_CENTER);
                     theme::text(p, r[3], &describe_match(rule), body(), fg(TEXT_SECONDARY), Align2::LEFT_CENTER);
                     match rule.action {
                         RuleAction::Proxy if !self.config.route_enabled(rule.route_id.as_deref()) => {
-                            theme::text(
-                                p,
-                                r[4],
-                                crate::i18n::tr("Proxy disabled"),
-                                data(),
-                                LIGHT_CAUTION,
-                                Align2::LEFT_CENTER,
-                            );
+                            theme::text(p, r[4], crate::i18n::tr("Proxy disabled"), data(), LIGHT_CAUTION, Align2::LEFT_CENTER);
                         }
                         RuleAction::Proxy => match self.route_cable(rule.route_id.as_deref()) {
                             Some((name, color, _)) => {
@@ -792,7 +792,11 @@ impl App {
                     let health = self.health.get(&proxy.id);
                     let (light, hollow) = theme::light_of(health);
                     theme::light(p, r[4].left(), y, if proxy.enabled { light } else { LIGHT_OFF }, hollow);
-                    let status = if proxy.enabled { health.map(|h| h.status_text()).unwrap_or_else(|| "Not checked".into()) } else { "Disabled".into() };
+                    let status = if proxy.enabled {
+                        health.map(|h| h.status_text()).unwrap_or_else(|| "Not checked".into())
+                    } else {
+                        "Disabled".into()
+                    };
                     let status_rect = r[4].with_min_x(r[4].left() + 18.0);
                     let shown = theme::text(
                         p,
@@ -808,7 +812,14 @@ impl App {
                             ui.interact(shown.union(r[4]), egui::Id::unique(("ptip", &proxy.id)), Sense::hover())
                                 .on_hover_text(tip);
                         }
-                        theme::text(ui.painter(), r[5], h.exit_ip.as_deref().unwrap_or("-"), data(), fg(TEXT), Align2::LEFT_CENTER);
+                        theme::text(
+                            ui.painter(),
+                            r[5],
+                            h.exit_ip.as_deref().unwrap_or("-"),
+                            data(),
+                            fg(TEXT),
+                            Align2::LEFT_CENTER,
+                        );
                         let place = match (&h.city, h.country_text()) {
                             (Some(c), t) if !t.is_empty() => format!("{c}, {t}"),
                             (_, t) => t,

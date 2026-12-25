@@ -2,8 +2,8 @@
 
 use eframe::egui::{self, Align2, Color32, CornerRadius, FontId, Pos2, Rect, Response, Sense, Stroke, StrokeKind, Ui, Vec2};
 
-use crate::theme::{self, *};
 use crate::i18n::tr;
+use crate::theme::{self, *};
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub enum Kind {

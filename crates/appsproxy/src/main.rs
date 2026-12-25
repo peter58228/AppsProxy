@@ -19,10 +19,10 @@ use std::collections::HashMap;
 use std::path::PathBuf;
 use std::sync::Arc;
 
-use eframe::egui;
 use appsproxy_core::config::ConfigStore;
 use appsproxy_core::log::LogHub;
 use appsproxy_core::relay::ConnectionTracker;
+use eframe::egui;
 
 struct Args {
     minimized: bool,

@@ -5,7 +5,6 @@ use std::sync::mpsc::{channel, Receiver, Sender};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
-use eframe::egui::{self, Align2, Color32, Pos2, Rect, Sense, Stroke, Vec2};
 use appsproxy_core::config::{Config, ConfigStore};
 use appsproxy_core::health::{self, HealthState, ProxyHealth, Round, RoundResult, DIRECT_ID};
 use appsproxy_core::log::{Level, LogHub};
@@ -13,6 +12,7 @@ use appsproxy_core::proxy::Connector;
 use appsproxy_core::relay::ConnectionTracker;
 use appsproxy_core::resolve::SystemResolver;
 use appsproxy_core::update::{self, Release};
+use eframe::egui::{self, Align2, Color32, Pos2, Rect, Sense, Stroke, Vec2};
 
 use crate::backend::Backend;
 use crate::dialogs::Dialog;
@@ -420,13 +420,13 @@ impl App {
             return;
         }
         let s = &self.config.settings;
-        let proxies: Vec<_> =
-            self.config
-                .proxies
-                .iter()
-                .filter(|p| p.enabled && only.as_ref().is_none_or(|ids| ids.contains(&p.id)))
-                .cloned()
-                .collect();
+        let proxies: Vec<_> = self
+            .config
+            .proxies
+            .iter()
+            .filter(|p| p.enabled && only.as_ref().is_none_or(|ids| ids.contains(&p.id)))
+            .cloned()
+            .collect();
         if proxies.is_empty() && !s.health_check_direct {
             return;
         }
