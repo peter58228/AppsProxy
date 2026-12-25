@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.2 — 2026-12-25
+
+- Completed Simplified Chinese translations across Overview, chains, connections, logs, settings and the system tray.
+- Added an About section and documented the Issues-only contribution policy.
+- Replaced ambiguous square state marks with drawn circular status indicators.
+- Localized rule actions, running-program selection, field placeholders and proxy test controls.
+
 ## 0.5.1 — 2026-12-25
 
 - Replaced the unsupported information glyph with clear `?` help buttons.

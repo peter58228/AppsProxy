@@ -29,7 +29,9 @@ pub fn tr(text: &str) -> &str {
         "Log" => "日志",
         "Settings" => "设置",
         "Add rule" => "添加规则",
+        "Edit rule" => "编辑规则",
         "Add proxy" => "添加代理",
+        "Edit proxy" => "编辑代理",
         "Add chain" => "添加链式代理",
         "Start" => "启动",
         "Stop" => "停止",
@@ -51,6 +53,7 @@ pub fn tr(text: &str) -> &str {
         "Clear" => "清空",
         "Test" => "测试",
         "Testing" => "测试中",
+        "Test via" => "测试目标",
         "Edit" => "编辑",
         "Duplicate" => "复制",
         "Delete" => "删除",
@@ -61,6 +64,7 @@ pub fn tr(text: &str) -> &str {
         "Save" => "保存",
         "Cancel" => "取消",
         "Back" => "返回",
+        "Filter" => "筛选程序",
         "Import" => "导入",
         "Credentials" => "凭据",
         "Check selected" => "检查所选",
@@ -120,6 +124,7 @@ pub fn tr(text: &str) -> &str {
         "Any program" => "任意程序",
         "TCP only" => "仅 TCP",
         "UDP only" => "仅 UDP",
+        "TCP and UDP" => "TCP 和 UDP",
         "Not checked" => "未检查",
         "No answer" => "无响应",
         "Missing proxy" => "代理不存在",
@@ -171,6 +176,22 @@ pub fn tr(text: &str) -> &str {
         "Released under the MIT License." => "基于 MIT 许可证发布。",
         "Show closed" => "显示已关闭连接",
         "Running programs" => "正在运行的程序",
+        "Pick a running program; its full path is added to the rule." => {
+            "请选择一个正在运行的程序，其完整路径会自动添加到规则中。"
+        }
+        "Exceptions: *.corp.example, .lan, printer. Sent to the proxy as IPs." => {
+            "例外：*.corp.example、.lan、printer。解析后以 IP 地址通过代理连接。"
+        }
+        "chrome.exe or C:\\Tools\\app.exe, one per line. Empty: any program." => {
+            "例如 chrome.exe 或 C:\\Tools\\app.exe，每行一个；留空表示任意程序。"
+        }
+        "*.example.com, .example.com, 10.0.0.0/8, 1.2.3.4-1.2.3.9. Empty: anywhere." => {
+            "例如 *.example.com、.example.com、10.0.0.0/8、1.2.3.4-1.2.3.9；留空表示任意目标。"
+        }
+        "443, 8000-9000. Empty: any port." => "例如 443、8000-9000；留空表示任意端口。",
+        "Enter the test target as host:port, for example example.com:80" => {
+            "请输入“主机:端口”格式的测试目标，例如 example.com:80。"
+        }
         "Which program leaves through which proxy, and from which IP" => "查看每个程序通过哪个代理以及使用哪个出口 IP。",
         "Proxies in a row: the first is reached directly, the last one connects to the destination." => {
             "代理按顺序连接：先连接第一个节点，由最后一个节点访问目标。"

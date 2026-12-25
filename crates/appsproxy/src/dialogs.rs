@@ -322,7 +322,7 @@ impl App {
                                 }
                                 None => {
                                     *result =
-                                        Some(("Enter the test target as host:port, for example example.com:80".into(), true))
+                                        Some((tr("Enter the test target as host:port, for example example.com:80").into(), true))
                                 }
                             }
                         }
@@ -497,7 +497,7 @@ impl App {
                         for (a, label) in
                             [(RuleAction::Proxy, "Proxy"), (RuleAction::Direct, "Direct"), (RuleAction::Block, "Block")]
                         {
-                            if ui.selectable_label(draft.action == a, label).clicked() {
+                            if ui.selectable_label(draft.action == a, tr(label)).clicked() {
                                 draft.action = a;
                             }
                         }
@@ -531,7 +531,7 @@ impl App {
                                     egui::TextEdit::multiline(local_names)
                                         .desired_width(400.0)
                                         .desired_rows(2)
-                                        .hint_text("Exceptions: *.corp.example, .lan, printer. Sent to the proxy as IPs."),
+                                        .hint_text(tr("Exceptions: *.corp.example, .lan, printer. Sent to the proxy as IPs.")),
                                 );
                             });
                         }
@@ -542,7 +542,7 @@ impl App {
                                 egui::TextEdit::multiline(programs)
                                     .desired_width(400.0)
                                     .desired_rows(3)
-                                    .hint_text("chrome.exe or C:\\Tools\\app.exe, one per line. Empty: any program."),
+                                    .hint_text(tr("chrome.exe or C:\\Tools\\app.exe, one per line. Empty: any program.")),
                             );
                             if widgets::button(ui, "Running programs", Kind::Secondary).clicked() {
                                 *picker = Some(crate::procs::running());
@@ -554,19 +554,21 @@ impl App {
                             egui::TextEdit::multiline(destinations)
                                 .desired_width(400.0)
                                 .desired_rows(2)
-                                .hint_text("*.example.com, .example.com, 10.0.0.0/8, 1.2.3.4-1.2.3.9. Empty: anywhere."),
+                                .hint_text(tr("*.example.com, .example.com, 10.0.0.0/8, 1.2.3.4-1.2.3.9. Empty: anywhere.")),
                         );
                     });
                     widgets::form_row(ui, "Ports", |ui| {
                         ui.add(
-                            egui::TextEdit::singleline(ports).desired_width(400.0).hint_text("443, 8000-9000. Empty: any port."),
+                            egui::TextEdit::singleline(ports)
+                                .desired_width(400.0)
+                                .hint_text(tr("443, 8000-9000. Empty: any port.")),
                         );
                     });
                     widgets::form_row(ui, "Transport", |ui| {
                         for (t, label) in
                             [(TransportFilter::Both, "TCP and UDP"), (TransportFilter::Tcp, "TCP"), (TransportFilter::Udp, "UDP")]
                         {
-                            if ui.selectable_label(draft.transport == t, label).clicked() {
+                            if ui.selectable_label(draft.transport == t, tr(label)).clicked() {
                                 draft.transport = t;
                             }
                         }

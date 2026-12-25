@@ -165,7 +165,7 @@ dependencies = [
 
 [[package]]
 name = "appsproxy"
-version = "0.5.1"
+version = "0.5.2"
 dependencies = [
  "appsproxy-core",
  "appsproxy-win",
@@ -180,7 +180,7 @@ dependencies = [
 
 [[package]]
 name = "appsproxy-core"
-version = "0.5.1"
+version = "0.5.2"
 dependencies = [
  "base64",
  "chrono",
@@ -201,7 +201,7 @@ dependencies = [
 
 [[package]]
 name = "appsproxy-win"
-version = "0.5.1"
+version = "0.5.2"
 dependencies = [
  "appsproxy-core",
  "base64",
