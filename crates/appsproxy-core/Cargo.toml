@@ -1,0 +1,27 @@
+[package]
+name = "appsproxy-core"
+description = "Platform-independent core of AppsProxy: config, rules, packets, DNS, proxy clients, relay"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+base64.workspace = true
+idna.workspace = true
+quick-xml.workspace = true
+rustls.workspace = true
+tokio-rustls.workspace = true
+webpki-roots.workspace = true
+ring.workspace = true
+uuid.workspace = true
+socket2.workspace = true
+tokio-util.workspace = true
+chrono.workspace = true
+
+[dev-dependencies]
+rcgen = { version = "0.13", default-features = false, features = ["ring", "crypto"] }

@@ -1,0 +1,53 @@
+[workspace]
+resolver = "2"
+members = ["crates/appsproxy-core", "crates/appsproxy-win", "crates/appsproxy"]
+
+[workspace.package]
+version = "0.5.0"
+edition = "2021"
+license = "MIT"
+authors = ["AppsProxy contributors; based on work by Petros Aposporis"]
+repository = "https://github.com/peter58228/AppsProxy"
+
+[workspace.dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "net", "io-util", "time", "sync", "macros"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"
+idna = "1"
+quick-xml = "0.37"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12"] }
+webpki-roots = "0.26"
+ring = "0.17"
+tokio-util = "0.7"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+socket2 = { version = "0.5", features = ["all"] }
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_NetworkManagement_IpHelper",
+    "Win32_NetworkManagement_Ndis",
+    "Win32_NetworkManagement_WindowsFilteringPlatform",
+    "Win32_Networking_WinSock",
+    "Win32_Security",
+    "Win32_Security_Authorization",
+    "Win32_Security_Cryptography",
+    "Win32_Storage_FileSystem",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Memory",
+    "Win32_System_Rpc",
+    "Win32_System_Console",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_Threading",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+uuid = { version = "1", features = ["v4"] }
+appsproxy-core = { path = "crates/appsproxy-core" }
+appsproxy-win = { path = "crates/appsproxy-win" }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = true

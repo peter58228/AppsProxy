@@ -1,0 +1,20 @@
+[package]
+name = "appsproxy-win"
+description = "Windows side of AppsProxy: WinDivert redirection, WFP kill switch, process lookup"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+build = "build.rs"
+
+[dependencies]
+appsproxy-core.workspace = true
+tokio.workspace = true
+socket2.workspace = true
+tokio-util.workspace = true
+uuid.workspace = true
+base64.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { workspace = true }
