@@ -178,7 +178,12 @@ impl RuleEngine {
         let rules: Vec<CompiledRule> = config
             .rules
             .iter()
-            .filter(|r| r.enabled && (r.action != RuleAction::Proxy || config.route_enabled(r.route_id.as_deref())))
+            .filter(|r| {
+                r.enabled
+                    && (r.action != RuleAction::Proxy
+                        || !config.route_exists(r.route_id.as_deref())
+                        || config.route_enabled(r.route_id.as_deref()))
+            })
             .map(|r| compile(config, r, &mut errors))
             .collect();
         let non_direct = |r: &&CompiledRule| r.decision.action != RuleAction::Direct;

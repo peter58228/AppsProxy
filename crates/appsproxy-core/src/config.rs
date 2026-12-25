@@ -284,6 +284,10 @@ impl Config {
         })
     }
 
+    pub fn route_exists(&self, route_id: Option<&str>) -> bool {
+        self.find_proxy(route_id).is_some() || self.find_chain(route_id).is_some()
+    }
+
     /// The starting point for a new install: one example proxy, no rules.
     pub fn example() -> Config {
         let example = ProxyServer { name: "Example SOCKS5".into(), host: "127.0.0.1".into(), port: 1080, ..Default::default() };
